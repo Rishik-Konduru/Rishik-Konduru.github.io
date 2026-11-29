@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rishik Konduru, AI Engineer & ML Developer in New York City. Projects in real-time data pipelines, analytics engineering, QSAR drug-potency modeling and medical image classification.">
+<meta name="author" content="Rishik Konduru">
+<link rel="canonical" href="https://rishik-konduru.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rishik Konduru — AI Engineer & ML Developer">
+<meta property="og:description" content="Portfolio: MTA streaming pipeline, SEC EDGAR financial warehouse, QSAR PD-L1 potency model, breast cancer detection with CNNs.">
+<meta property="og:url" content="https://rishik-konduru.github.io/">
+<meta property="og:image" content="https://rishik-konduru.github.io/img/mta-live.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Rishik Konduru","jobTitle":"AI Engineer & ML Developer","url":"https://rishik-konduru.github.io/","email":"mailto:krishik2510@gmail.com","address":{"@type":"PostalAddress","addressLocality":"New York","addressRegion":"NY"},"alumniOf":["Long Island University","Anurag University"],"sameAs":["https://github.com/Rishik-Konduru","https://linkedin.com/in/rishik-konduru"]}</script>
+<title>Rishik Konduru — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, engineer's portfolio; confident but not loud.
+   IDEA: data in motion — sources flowing through a pipeline into models and insight.
+   PICTURE: hero B draws a live teal data-flow graph; hero A lets the name carry the screen.
+   COLOUR and TYPE: white ground, deep ink, emerald-teal accent; Sora geometric sans throughout.
+   LAYOUT: Contents button fixed top-left; hero, about, project card grid, four project chapters, timeline, contact. */
+:root{color-scheme:light;
+  --bg:light-dark(#f7f6f2,#000000);--bg2:light-dark(#efeee8,#0d0d0d);--card:light-dark(#ffffff,#1c1c1e);
+  --ink:light-dark(#1d1d1b,#e8e8e4);--mute:light-dark(#62625d,#a3a39c);--line:light-dark(#e2e0d8,#33332f);
+  --teal:light-dark(#0071e3,#2997ff);--link:light-dark(#0066cc,#2997ff);--promo:light-dark(#bf4800,#f56300);--teal2:var(--ink);--tint:light-dark(#ecebe4,#262624);
+  --shadow:light-dark(0 1px 2px rgba(16,32,30,.06),0 8px 24px rgba(16,32,30,.08),0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35))}
+:root,:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Times New Roman",Times,Tinos,serif;overflow-x:clip}
+a{color:var(--link)}
+a:hover{color:var(--teal)}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0;font-weight:700;letter-spacing:0}
+h2{font-size:clamp(32px,4.6vw,48px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.alt{background:var(--bg2)}
+.lede{font-size:18px;color:var(--mute);max-width:60ch}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px}
+
+/* top-left contents + top-right controls */
+.toc-btn{position:fixed;top:14px;left:14px;z-index:50;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);color:var(--ink);box-shadow:var(--shadow);font-weight:500}
+.toc-btn .bars{width:16px;height:10px;display:grid;align-content:space-between}
+.toc-btn .bars i{height:2px;background:currentColor;border-radius:2px;transition:transform .25s}
+.toc-btn[aria-expanded=true] .bars i:first-child{transform:translateY(4px) rotate(45deg)}
+.toc-btn[aria-expanded=true] .bars i:last-child{transform:translateY(-4px) rotate(-45deg)}
+.toc{position:fixed;top:66px;left:14px;z-index:49;width:min(320px,calc(100vw - 28px));max-height:calc(100vh - 86px);overflow:auto;padding:12px;border-radius:18px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);transform-origin:top left;transition:opacity .2s,transform .2s}
+.toc[hidden]{display:block;opacity:0;transform:scale(.96);pointer-events:none;visibility:hidden}
+.toc a{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 12px;border-radius:10px;color:var(--ink);text-decoration:none}
+.toc a:hover{background:var(--bg2)}
+.toc a.on{background:var(--tint);color:var(--teal2);font-weight:600}
+.toc .sub{padding-left:28px;font-size:14px;color:var(--mute)}
+.toc .sub::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--line)}
+.toc .sub.on::before{background:var(--ink)}
+.toc hr{border:0;border-top:1px solid var(--line);margin:8px 4px}
+.ctrls{position:fixed;top:14px;right:14px;z-index:50;display:flex;gap:8px}
+.seg{display:flex;height:44px;padding:4px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);box-shadow:var(--shadow)}
+.seg button{border:0;background:none;color:var(--mute);padding:0 12px;border-radius:999px;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--bg)}
+.mode{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink);box-shadow:var(--shadow);display:grid;place-items:center}
+
+/* hero */
+.hero{min-height:86svh;display:grid;align-items:center;padding:100px max(5vw,16px) 64px;position:relative;overflow:hidden}
+.hero[hidden]{display:none}
+.heroA{background:radial-gradient(1200px 600px at 85% 10%,var(--tint),transparent 60%)}
+.heroA .name{font-size:clamp(56px,11.5vw,168px);font-weight:700;letter-spacing:-.01em;line-height:.92}
+.heroA .name span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.role{font-size:clamp(18px,2.2vw,24px);color:var(--mute);margin:28px 0 36px;font-weight:400}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--teal)}
+.btn.p{background:var(--teal);color:var(--bg)}
+.btn.s{color:var(--link);border-color:var(--link)}
+.btn:hover{filter:brightness(1.08)}
+.heroB .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.heroB .name{font-size:clamp(56px,11vw,160px);font-weight:700;letter-spacing:-.01em;line-height:.95}
+.flowwrap{max-width:860px}
+.flow{position:relative;aspect-ratio:6/5;border-radius:28px;background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+.flow svg{position:absolute;inset:0;width:100%;height:100%}
+.flow .lbl{font:500 13px "Times New Roman",Times,Tinos,serif;fill:var(--ink)}
+.flow .sm{font:400 11px "Times New Roman",Times,Tinos,serif;fill:var(--mute)}
+.dash{stroke-dasharray:4 7;animation:mv 1.2s linear infinite}
+@keyframes mv{to{stroke-dashoffset:-22}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,80px)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.fact{padding:20px;border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+.fact b{display:block;font-size:28px;font-weight:600;color:var(--ink);letter-spacing:0}
+.fact span{font-size:14px;color:var(--mute)}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+
+/* project grid */
+.pgrid{display:grid;grid-auto-flow:row dense;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+.pcard{display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:22px;background:var(--card);box-shadow:var(--shadow);color:var(--ink)}
+.pcard.open{grid-column:1/-1}
+.pcard .bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.xbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--teal);background:var(--teal);color:var(--bg);font-weight:600;font-size:14px}
+.xbtn svg{transition:transform .25s}.xbtn[aria-expanded=true]{background:none;color:var(--link);border-color:var(--link)}.xbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.more{margin-top:12px}.more[hidden]{display:none}
+.more .pbody .box{background:var(--bg);box-shadow:none;border:1px solid var(--line)}
+.more .m{background:var(--card)}
+.pcard .kind{font-size:13px;color:var(--promo);font-weight:500}
+.pcard p{color:var(--mute);margin:0;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--tint);color:var(--teal2);white-space:nowrap}
+
+/* project chapter */
+/*unused*/.proj .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:40px}
+.proj .kind{color:var(--teal);font-weight:500;margin-bottom:12px}
+.repo{font-size:14px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.pbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.box{padding:clamp(20px,2.6vw,32px);border-radius:22px;background:var(--card);box-shadow:var(--shadow)}
+.box h3{margin-bottom:14px;color:var(--teal2)}
+.box p,.box li{color:var(--ink);font-size:15.5px}
+.box ul{margin:0;padding-left:18px}.box li{margin-bottom:8px}
+.full{grid-column:1/-1}
+.pipe{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin-top:6px}
+.stage{flex:1 1 140px;padding:14px 16px;border-radius:14px;background:var(--tint);position:relative}
+.stage b{display:block;font-size:14px;color:var(--teal2)}
+.stage span{font-size:13px;color:var(--mute);line-height:1.45;display:block;margin-top:4px}
+.arrow{flex:0 0 28px;display:grid;place-items:center;color:var(--mute)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.m{padding:16px;border-radius:14px;background:var(--bg2)}
+.m b{display:block;font-size:clamp(24px,3vw,32px);font-weight:600;color:var(--ink);letter-spacing:0;white-space:nowrap}
+.m span{font-size:13px;color:var(--mute)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.shots figure{margin:0}
+.shots img{width:100%;display:block;border-radius:14px;border:1px solid var(--line);cursor:zoom-in;aspect-ratio:16/11;object-fit:cover;object-position:top}
+.shots figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+dialog{border:0;padding:0;background:none;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(5,15,14,.82)}
+dialog img{max-width:96vw;max-height:90vh;border-radius:12px;display:block}
+dialog button{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#10201e;font-size:20px}
+
+/* timeline */
+.tl{list-style:none;margin:40px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 28px 48px}
+.tl li::before{content:"";position:absolute;left:4px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.tl .card{padding:22px 24px;border-radius:20px;background:var(--card);box-shadow:var(--shadow)}
+.tl .when{font-size:14px;color:var(--mute);font-weight:500;white-space:nowrap}
+.tl .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.tl .where{color:var(--mute);font-size:15px;margin:2px 0 10px}
+.tl ul{margin:0;padding-left:18px;color:var(--ink);font-size:15px}
+
+/* contact */
+.contact{text-align:left}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.lk{display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:20px;background:var(--card);box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
+.lk small{color:var(--mute);font-size:13px}
+.lk b{font-weight:600;overflow-wrap:anywhere}
+.copy{margin-top:10px;align-self:start;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--link);background:none;color:var(--link);font-size:13px;font-weight:600}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.dash{animation:none}.pcard,.toc{transition:none}}
+@media(max-width:900px){.heroB .grid,.about,.pbody{grid-template-columns:minmax(0,1fr)}.links{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.pgrid,.shots{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.arrow{flex-basis:100%;height:24px;transform:rotate(90deg)}.stage{flex-basis:100%}.seg button{padding:0 9px}.ctrls .seg .long{display:none}}
+</style>
+</head>
+<body>
+
+<button class="toc-btn" id="tocBtn" aria-expanded="false" aria-controls="toc"><span class="bars"><i></i><i></i></span>Contents</button>
+<nav class="toc" id="toc" hidden aria-label="Contents">
+  <a href="#top">Home</a>
+  <a href="#about">A Bit About Me</a>
+  <a href="#background">Where I've Been</a>
+  <a href="#work">Things I've Built</a>
+  <a class="sub" href="#mta">MTA Streaming Pipeline</a>
+  <a class="sub" href="#edgar">SEC EDGAR Financial Warehouse</a>
+  <a class="sub" href="#qsar">QSAR: Predicting PD-L1 Inhibitor Potency</a>
+  <a class="sub" href="#cnn">Breast Cancer Detection with CNNs</a>
+  <hr>
+  <a href="#contact">Let's Talk</a>
+</nav>
+
+
+<main id="top">
+<!-- HERO B: name + animated data-flow graphic -->
+<header class="hero heroB" id="heroB">
+  <div class="wrap grid" style="width:100%">
+    <div>
+      <h1 class="name">Rishik Konduru</h1>
+      <p class="role">AI Engineer &amp; ML Developer</p>
+      <div class="btns"><a class="btn p" href="#work">See my work</a><a class="btn s" href="#contact">Get in touch</a></div>
+    </div>
+  </div>
+</header>
+
+
+<section class="band alt" id="about">
+  <div class="wrap about">
+    <div class="reveal"><h2>A Bit About Me</h2></div>
+    <div class="reveal">
+      <p class="lede">I'm an AI engineer in New York City finishing an M.S. in Artificial Intelligence at Long Island University, after a B.Tech in AI &amp; Machine Learning from Anurag University in Hyderabad.</p>
+      <p>I like work that runs end to end: getting messy real-world data in, making it trustworthy, and turning it into models and dashboards people can act on. That has meant a QSAR model for cancer-drug potency that became an IEEE paper, a CNN that reads breast tissue slides, a real-time pipeline for the New York subway, and a warehouse that cleans up SEC filings.</p>
+      <p>Before that I ran the ERP platform and operational data at Carry Bag Company in NYC, where I learned what bad data costs a real business.</p>
+      <div class="facts">
+        <div class="fact"><b>M.S. AI</b><span>Long Island University, 2026</span></div>
+        <div class="fact"><b>IEEE</b><span>Published QSAR research</span></div>
+        <div class="fact"><b>4</b><span>End-to-end projects below</span></div>
+      </div>
+      <div class="skills tags" aria-label="Skills">
+        <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">PyTorch</span><span class="tag">TensorFlow / Keras</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Spark</span><span class="tag">dbt</span><span class="tag">Postgres</span><span class="tag">LangChain &amp; RAG</span><span class="tag">MCP</span><span class="tag">AWS</span><span class="tag">Docker</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="background">
+  <div class="wrap">
+    <h2 class="reveal">Where I've Been</h2>
+    <ol class="tl">
+      <li class="reveal"><div class="card"><div class="top"><h3>M.S., Artificial Intelligence</h3><span class="when">May 2026</span></div><p class="where">Long Island University · New York, NY</p><ul><li>Capstone: ML-based QSAR modeling for PD-L1 cancer inhibitors, published as an IEEE paper.</li></ul></div></li>
+      <li class="reveal"><div class="card"><div class="top"><h3>Business Systems &amp; Data Operations Analyst</h3><span class="when">May 2025 – Apr 2026</span></div><p class="where">Carry Bag Company Inc · New York City, NY</p><ul>
+        <li>Owned and administered the company's proprietary ERP platform (KGYL) across sales, inventory and customer orders.</li>
+        <li>Analyzed real-time inventory, sales and fulfillment data to give leadership structured insights.</li>
+        <li>Audited transactional records and chased down data discrepancies to improve reporting reliability.</li>
+        <li>Worked with teams across the business to troubleshoot system and data issues.</li></ul></div></li>
+      <li class="reveal"><div class="card"><div class="top"><h3>B.Tech, Artificial Intelligence &amp; Machine Learning</h3><span class="when">May 2024</span></div><p class="where">Anurag University · Hyderabad, India</p><ul><li>Built the breast-cancer histopathology CNN and a diabetic retinopathy classifier.</li></ul></div></li>
+    </ol>
+    <div class="box reveal" style="margin-top:12px"><h3>Certifications</h3><p style="margin:0">Google — Stay Ahead of the AI Curve (Coursera) · AWS — Foundations of Prompt Engineering · OpenAI — Agents &amp; Workflows</p></div>
+  </div>
+</section>
+
+<section class="band alt" id="work">
+  <div class="wrap">
+    <h2 class="reveal">Things I've Built</h2>
+    <p class="lede reveal" style="margin-top:16px">Four projects from my GitHub, two in data engineering and two in machine learning. Tap Expand on any one for the full story.</p>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
+
+<section class="band" id="flow" aria-label="How my projects connect"><div class="wrap flowwrap reveal"><div class="flow" aria-label="Illustration: data flowing from sources through streaming and a warehouse into machine-learning models">
+      <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="var(--teal)" stop-opacity=".15"/><stop offset="1" stop-color="var(--teal)" stop-opacity=".35"/></linearGradient></defs>
+        <g fill="none" stroke="var(--teal)" stroke-width="2" opacity=".8">
+          <path class="dash" d="M150 95 C 220 95, 220 180, 290 190"/>
+          <path class="dash" d="M150 250 C 210 250, 230 210, 290 205"/>
+          <path class="dash" d="M150 405 C 220 405, 230 300, 290 290"/>
+          <path class="dash" d="M150 250 C 210 250, 230 290, 290 300"/>
+          <path class="dash" d="M410 200 C 450 200, 450 120, 480 115"/>
+          <path class="dash" d="M410 245 C 450 245, 455 250, 480 250"/>
+          <path class="dash" d="M410 295 C 450 295, 450 380, 480 385"/>
+        </g>
+        <g>
+          <rect x="30" y="65" width="120" height="60" rx="14" fill="var(--card)" stroke="var(--line)"/><text class="lbl" x="44" y="92">MTA feeds</text><text class="sm" x="44" y="110">protobuf, 30 s</text>
+          <rect x="30" y="220" width="120" height="60" rx="14" fill="var(--card)" stroke="var(--line)"/><text class="lbl" x="44" y="247">SEC EDGAR</text><text class="sm" x="44" y="265">XBRL filings</text>
+          <rect x="30" y="375" width="120" height="60" rx="14" fill="var(--card)" stroke="var(--line)"/><text class="lbl" x="44" y="402">ChEMBL</text><text class="sm" x="44" y="420">+ BreakHis images</text>
+          <rect x="290" y="160" width="120" height="170" rx="20" fill="url(#g)" stroke="var(--teal)"/>
+          <text class="lbl" x="306" y="200">Stream</text><text class="lbl" x="306" y="222">Validate</text><text class="lbl" x="306" y="244">Model</text><text class="lbl" x="306" y="266">Store</text>
+          <text class="sm" x="306" y="300">Spark · dbt · GX</text>
+          <rect x="480" y="90" width="100" height="50" rx="14" fill="var(--card)" stroke="var(--line)"/><text class="lbl" x="494" y="120">Dashboards</text>
+          <rect x="480" y="225" width="100" height="50" rx="14" fill="var(--card)" stroke="var(--line)"/><text class="lbl" x="494" y="255">ML models</text>
+          <rect x="480" y="360" width="100" height="50" rx="14" fill="var(--card)" stroke="var(--line)"/><text class="lbl" x="494" y="390">Insight</text>
+        </g>
+      </svg>
+    </div></div></section>
+
+<section class="band alt contact" id="contact">
+  <div class="wrap">
+    <h2 class="reveal">Let's Talk</h2>
+    <p class="lede reveal" style="margin-top:16px">Looking for a Tech Role that fits me across industries, and the most optimal way to reach me is E-mail.</p>
+    <div class="links">
+      <div class="lk reveal"><small>Email</small><b id="em">krishik2510@gmail.com</b><a href="mailto:krishik2510@gmail.com" style="font-size:14px">Write to me</a><button class="copy" id="copy">Copy email</button></div>
+      <a class="lk reveal" href="https://linkedin.com/in/rishik-konduru"><small>LinkedIn</small><b>linkedin.com/in/rishik-konduru</b></a>
+      <a class="lk reveal" href="https://github.com/Rishik-Konduru"><small>GitHub</small><b>github.com/Rishik-Konduru</b></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Rishik Konduru · New York City</div></footer>
+
+<dialog id="zoom"><button id="zx" aria-label="Close">×</button><img id="zi" alt=""></dialog>
+
+<script>
+{
+const P=[
+{id:'mta',title:'MTA Streaming Pipeline',kind:'Real-time data engineering',repo:'data-pipeline-with-streaming',
+ tags:['Python','Redpanda (Kafka)','Spark Structured Streaming','Great Expectations','Postgres','Grafana','Prometheus','Docker Compose','GitHub Actions'],
+ card:'A live pipeline for New York City subway data: every train update streamed, validated and turned into headways, delays and bunching.',
+ overview:'A real-time pipeline for the New York City subway. A producer polls the MTA\'s GTFS-realtime feeds and publishes every trip update, train position and service alert to Redpanda. Spark Structured Streaming turns those events into arrivals, headways, prediction drift and per-minute route activity, and Grafana shows both the subway and the pipeline\'s own health.',
+ challenge:['The MTA publishes predictions, not a timetable, so delay has to be measured from the feed alone.','A train dwelling 40 seconds shows up in two polls, so arrivals have to be deduplicated.','One train with a bad clock can push a watermark hours ahead and silently drop all later data.','Spark\'s foreachBatch is at-least-once, so replays after a crash must not double-write.'],
+ flow:[['MTA feeds','8 subway feeds + alerts, ~30 s'],['Producer','decode protobuf, idempotent Kafka writes'],['Redpanda','3 topics keyed by trip'],['Spark','4 streaming queries, watermarks'],['Great Expectations','checks every micro-batch'],['Postgres + Grafana','raw, marts, quarantine, monitoring']],
+ hood:['Watermarks run on feed time, not each train\'s clock; the test fixtures include a train six hours in the future to prove it.','Each batch commits in one transaction with its batch id, giving effectively-once writes into Postgres.','Failing rows go to a quarantine table with the names of the checks they failed.','Prediction slip: the first and latest predicted arrival per stop are kept, and their difference measures delay.'],
+ metrics:[['8 + 1','MTA feeds polled'],['~30 s','polling interval'],['4','Spark streaming queries'],['2','Grafana dashboards']],
+ impact:'A fully containerized stack that replays recorded feeds offline or runs live with one command, tested in GitHub Actions from unit level to the full stack, with dashboards for trains in service, headways, bunching, delays, alerts and data-quality pass rate.',
+ shots:[['img/mta-live.jpg','MTA subway live dashboard'],['img/mta-pipeline.jpg','Pipeline health dashboard']]},
+{id:'edgar',title:'SEC EDGAR Financial Warehouse',kind:'Analytics engineering',repo:'edgar-financial-warehouse',
+ tags:['Python','Postgres','Prefect','dbt','Streamlit','Docker','SQL'],
+ card:'Public-company filings pulled from the SEC, cleaned and modeled with dbt, and served as a revenue, margin and peer-comparison dashboard.',
+ overview:'An end-to-end analytics pipeline built on public company filings. It pulls 10-K and 10-Q XBRL data from the SEC EDGAR API into Postgres on a schedule, models it with dbt, and serves a Streamlit dashboard covering revenue growth, margins and peer comparisons.',
+ challenge:['The same fact is re-filed for years afterwards, and restated values have to be caught.','Companies change XBRL tags over time, for example after ASC 606.','Fiscal calendars differ: NVDA\'s FY2026 ends in January 2026, and Costco runs 12/12/12/16-week quarters.','10-Qs only cover Q1–Q3, so Q4 has to be derived and checked.'],
+ flow:[['SEC EDGAR API','tickers, submissions, XBRL facts'],['Python ETL','rate-limited, retries, idempotent load'],['Prefect','weekday schedule'],['Postgres raw','facts, companies, run audit'],['dbt','staging, intermediate, marts'],['Streamlit','growth, margins, peers']],
+ hood:['Latest filing wins, and a has_restatement flag marks periods whose value changed.','A ranked concept map picks the right revenue tag per company across years.','Quarters are labeled structurally, which handles 52/53-week years.','Q4 = FY − (Q1+Q2+Q3), computed only when the quarters exactly tile the fiscal year.'],
+ metrics:[['15','companies, 3 peer groups'],['~20 yrs','of filing history'],['39','dbt tests'],['~10 s','full refresh']],
+ impact:'A warehouse whose numbers can be trusted: 39 dbt tests check uniqueness, margins, period lengths and that quarters add back to the 10-K. The cross-check against disclosed Q4 flags 4 company-years, each a real issue in the source filings such as Amazon\'s mis-tagged FY2012 10-K.',
+ shots:[['img/edgar-growth.jpg','Revenue growth tab'],['img/edgar-peers.jpg','Peer comparison tab']]},
+{id:'qsar',title:'QSAR: Predicting PD-L1 Inhibitor Potency',kind:'Machine learning · Capstone · IEEE paper',repo:'QSAR-model',
+ tags:['Python','RDKit','Mordred','scikit-learn','XGBoost','SHAP','Pandas'],
+ card:'An ML pipeline that predicts how strongly a molecule inhibits PD-L1, a cancer immunotherapy target, published as an IEEE paper.',
+ overview:'My capstone at Long Island University: an end-to-end machine-learning pipeline that predicts PD-L1 cancer-inhibitor potency (pIC50) from molecular structure, using 1,770 ChEMBL records. The research was written up and published as an IEEE paper.',
+ challenge:['Turning an open-ended research question into a measurable prediction task.','Molecules can be described thousands of ways, so choosing features matters as much as choosing models.','Results had to be interpretable to be useful for drug discovery, not just accurate.'],
+ flow:[['ChEMBL','1,770 PD-L1 records'],['Featurize','5 molecular feature sets'],['Train','RF, Gradient Boosting, XGBoost'],['SHAP','top 50 features selected'],['Evaluate','R², RMSE, MAE on held-out set']],
+ hood:['Compared Random Forest, Gradient Boosting and XGBoost across five molecular feature sets.','Used SHAP to rank features and cut thousands of descriptors down to the 50 that matter most.','Analyzed SHAP importance to explain which molecular properties drive potency.'],
+ metrics:[['0.69','R² with XGBoost'],['1,770','ChEMBL records'],['5','feature sets compared'],['50','SHAP-selected features']],
+ impact:'Reached an R² of 0.69 with XGBoost on held-out data, with interpretable feature importance, and published the work as an IEEE paper through Long Island University.',shots:[]},
+{id:'cnn',title:'Breast Cancer Detection with CNNs',kind:'Deep learning · Computer vision',repo:'breast-cancer-detection-',
+ tags:['Python','PyTorch','EfficientNet-B5','Transfer learning','Grad-CAM','BreakHis'],
+ card:'A deep-learning model that classifies breast tumor tissue slides into eight types, with heat maps showing where it looks.',
+ overview:'Histopathology images are very good for diagnosing breast cancer, but reading them takes pathologists significant time and effort. This project fine-tunes an ImageNet-pretrained EfficientNet-B5 to classify microscope images of breast tissue into eight tumor types.',
+ challenge:['Eight classes with heavy imbalance: ductal carcinoma has far more images than adenosis or phyllodes tumor.','A large model on 7,909 images overfits easily.','Doctors need to see why the model decided, not just what it decided.'],
+ flow:[['BreakHis','7,909 images, 8 classes'],['Augment','MixUp, label smoothing'],['EfficientNet-B5','ImageNet transfer learning'],['Train','class-weighted loss, EMA'],['Infer','test-time augmentation'],['Explain','Grad-CAM heat maps']],
+ hood:['Class-weighted loss and data augmentation to handle imbalance.','MixUp, label smoothing and an exponential moving average of weights to fight overfitting.','Test-time augmentation at inference for steadier predictions.','Evaluated with macro-F1, per-class metrics and confusion matrices.'],
+ metrics:[['8','tumor classes'],['7,909','histopathology images'],['B5','EfficientNet backbone']],
+ impact:'Grad-CAM visualizations show the model focusing on clinically relevant tissue regions, which makes its predictions interpretable for pathologists.',shots:[]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tags=t=>'<div class="tags">'+t.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div>';
+const arrow='<div class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>';
+const chev='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>';
+const detail=p=>`<div class="pbody">
+  <div class="box"><h3>Overview</h3><p style="margin:0">${esc(p.overview)}</p></div>
+  <div class="box"><h3>The Challenge</h3><ul>${p.challenge.map(c=>'<li>'+esc(c)+'</li>').join('')}</ul></div>
+  <div class="box full"><h3>Under the Hood</h3>
+   <div class="pipe" role="list" aria-label="Architecture">${p.flow.map(f=>`<div class="stage" role="listitem"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join(arrow)}</div>
+   <ul style="margin-top:20px">${p.hood.map(c=>'<li>'+esc(c)+'</li>').join('')}</ul></div>
+  <div class="box"><h3>Tech Stack</h3>${tags(p.tags)}</div>
+  <div class="box"><h3>Impact</h3><div class="metrics">${p.metrics.map(m=>`<div class="m"><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>`).join('')}</div><p style="margin:0">${esc(p.impact)}</p></div>
+  ${p.shots.length?`<div class="box full"><h3>Screenshots</h3><div class="shots">${p.shots.map(s=>`<figure><img src="${s[0]}" alt="${esc(s[1])}" loading="lazy"><figcaption>${esc(s[1])}</figcaption></figure>`).join('')}</div></div>`:''}
+ </div>`;
+document.getElementById('pgrid').innerHTML=P.map(p=>`<article class="pcard reveal" id="${p.id}"><span class="kind">${esc(p.kind)}</span><h3>${esc(p.title)}</h3><p>${esc(p.card)}</p>${tags(p.tags.slice(0,4))}
+ <div class="bar"><button class="xbtn" aria-expanded="false" aria-controls="${p.id}-more"><span>Expand</span>${chev}</button><a class="repo" href="https://github.com/Rishik-Konduru/${p.repo}">View on GitHub</a></div>
+ <div class="more" id="${p.id}-more" hidden>${detail(p)}</div></article>`).join('');
+const setOpen=(card,o)=>{const b=card.querySelector('.xbtn');b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=o?'Collapse':'Expand';card.querySelector('.more').hidden=!o;card.classList.toggle('open',o)};
+document.getElementById('pgrid').addEventListener('click',e=>{const b=e.target.closest('.xbtn');if(!b)return;const c=b.closest('.pcard');const o=b.getAttribute('aria-expanded')!=='true';setOpen(c,o);if(!o)c.scrollIntoView({block:'nearest'})});
+
+/* contents menu */
+const btn=document.getElementById('tocBtn'),toc=document.getElementById('toc');
+const setToc=o=>{btn.setAttribute('aria-expanded',o);toc.hidden=!o};
+btn.addEventListener('click',()=>setToc(toc.hidden));
+toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;setToc(false);const c=document.querySelector('.pcard'+a.getAttribute('href'));if(c){e.preventDefault();setOpen(c,true);c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setToc(false)});
+document.addEventListener('click',e=>{if(!toc.hidden&&!toc.contains(e.target)&&!btn.contains(e.target))setToc(false)});
+const links=[...toc.querySelectorAll('a')];
+const ids=['top','about','background','work',...P.map(p=>p.id),'contact'];
+const spy=()=>{let cur='top';for(const id of ids){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.35)cur=id}
+ links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))};
+addEventListener('scroll',spy,{passive:true});spy();
+
+/* light only */
+const root=document.documentElement;root.dataset.theme='light';
+const themeObs=new MutationObserver(()=>{if(root.dataset.theme!=='light')root.dataset.theme='light'});themeObs.observe(root,{attributes:true,attributeFilter:['data-theme']});
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* screenshot zoom */
+const dlg=document.getElementById('zoom'),zi=document.getElementById('zi');
+document.addEventListener('click',e=>{const im=e.target.closest('.shots img');if(im){zi.src=im.src;zi.alt=im.alt;dlg.showModal()}});
+document.getElementById('zx').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* copy email */
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('krishik2510@gmail.com');cp.textContent='Copied'}catch(e){cp.textContent='Select the address above to copy'}setTimeout(()=>cp.textContent='Copy email',2200)});
+}
+</script>
+</body>
+</html>
