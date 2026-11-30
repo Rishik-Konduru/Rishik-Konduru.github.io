@@ -350,12 +350,12 @@ const P=[
 {id:'qsar',b:'Q',c:'var(--lime)',title:'QSAR: Predicting PD-L1 Inhibitor Potency',sign:'QSAR PD-L1',kind:'Machine learning · Capstone · IEEE paper',repo:'QSAR-model',
  tags:['Python','RDKit','Mordred','scikit-learn','XGBoost','SHAP','Pandas'],
  card:'An ML pipeline that predicts how strongly a molecule inhibits PD-L1, a cancer immunotherapy target, published as an IEEE paper.',
- overview:'My capstone at Long Island University: an end-to-end machine-learning pipeline that predicts PD-L1 cancer-inhibitor potency (pIC50) from molecular structure, using 1,770 ChEMBL records. The research was written up and published as an IEEE paper.',
+ overview:'My capstone at Long Island University: an end-to-end machine-learning pipeline that predicts PD-L1 cancer-inhibitor potency (pIC50) from molecular structure, using 738 ChEMBL records. The research was written up and published as an IEEE paper.',
  challenge:['Turning an open-ended research question into a measurable prediction task.','Molecules can be described thousands of ways, so choosing features matters as much as choosing models.','Results had to be interpretable to be useful for drug discovery, not just accurate.'],
- flow:[['ChEMBL','1,770 PD-L1 records'],['Featurize','5 molecular feature sets'],['Train','RF, GBM, XGBoost'],['SHAP','top 50 features'],['Evaluate','R², RMSE, MAE']],
+ flow:[['ChEMBL','738 PD-L1 records'],['Featurize','5 molecular feature sets'],['Train','RF, GBM, XGBoost'],['SHAP','top 50 features'],['Evaluate','R², RMSE, MAE']],
  hood:['Compared Random Forest, Gradient Boosting and XGBoost across five molecular feature sets.','Used SHAP to rank features and cut thousands of descriptors down to the 50 that matter most.','Analyzed SHAP importance to explain which molecular properties drive potency.'],
- metrics:[['0.69','R² with XGBoost'],['1,770','ChEMBL records'],['5','feature sets compared'],['50','SHAP-selected features']],
- impact:'Reached an R² of 0.69 with XGBoost on held-out data, with interpretable feature importance, and published the work as an IEEE paper through Long Island University.',shots:[]},
+ metrics:[['0.30','R² with Random Forest'],['738','ChEMBL records'],['5','feature sets compared'],['50','SHAP-selected features']],
+ impact:'Reached an R² of 0.30 with Random Forest on held-out data, with interpretable SHAP feature importance, and published the work as an IEEE paper through Long Island University.',shots:[]},
 {id:'cnn',b:'C',c:'var(--purple)',title:'Breast Cancer Detection with CNNs',sign:'BREAST CNN',kind:'Deep learning · Computer vision',repo:'breast-cancer-detection-',
  tags:['Python','PyTorch','EfficientNet-B5','Transfer learning','Grad-CAM','BreakHis'],
  card:'A deep-learning model that classifies breast tumor tissue slides into eight types, with heat maps showing where it looks.',
@@ -380,7 +380,7 @@ const STOPS=[
  {yr:'2026',when:'After graduation — now',c:'var(--orange)',t:'Building in the open',o:'New York City',li:['Shipping end-to-end projects: a live subway streaming pipeline, an SEC filings warehouse and an e-commerce retention study.','Looking for AI/ML engineering and data roles, with a focus on financial services.']},
  {yr:'2026',when:'Graduated May 2026',c:'var(--blue)',t:'M.S., Artificial Intelligence',o:'Long Island University · New York, NY',li:['Capstone: ML-based QSAR modeling for PD-L1 cancer inhibitors, published as an IEEE paper.','Certifications: Google — Stay Ahead of the AI Curve (Coursera); AWS — Foundations of Prompt Engineering; OpenAI — Agents & Workflows.']},
  {yr:'2025',when:'May 2025 — Apr 2026',c:'var(--lime)',t:'Business Systems & Data Operations Analyst',o:'Carry Bag Company Inc · New York City',li:["Owned and administered the company's proprietary ERP platform (KGYL) across sales, inventory and customer orders.",'Analyzed real-time inventory, sales and fulfillment data to give leadership structured insights.','Audited transactional records and chased down data discrepancies to improve reporting reliability.']},
- {yr:'IEEE',when:'Research',c:'var(--purple)',t:'Two IEEE publications',o:'Peer-reviewed research',li:['ECG signal restoration using Cycle-GANs.','QSAR-based prediction of cancer inhibitors with XGBoost.']},
+ {yr:'IEEE',when:'Research',c:'var(--purple)',t:'Two IEEE publications',o:'Peer-reviewed research',li:['ECG signal restoration using Cycle-GANs.','QSAR-based prediction of PD-L1 cancer inhibitors.']},
  {yr:'2024',when:'Graduated May 2024',c:'var(--yellow)',t:'B.Tech, AI & Machine Learning',o:'Anurag University · Hyderabad, India',li:['Built the breast-cancer histopathology CNN and a diabetic retinopathy classifier.','Where it started: Python, statistics and my first neural networks.']}
 ];
 const SKILLS=['Python','SQL','PyTorch','TensorFlow / Keras','scikit-learn','XGBoost','Spark','Kafka / Redpanda','dbt','Postgres','Prefect','LangChain & RAG','Hugging Face','MCP','AWS','GCP Vertex AI','Docker','Grafana'];
